@@ -14,14 +14,20 @@
         @if (a.sommeil) {
           <span class="badge badge--muted">Sommeil</span>
         }
+        @if (a.enPromotion && (a.remisePromoPct ?? 0) > 0) {
+          <span class="badge badge--promo">Promo −{{ a.remisePromoPct }} %</span>
+        }
       </div>
     </header>
 
     <section class="totals" aria-label="Indicateurs">
       <div>
-        <span>Prix de vente</span>
-        <strong>
-          @if (a.prixVente != null) {
+        <span>{{ a.enPromotion && (a.remisePromoPct ?? 0) > 0 ? 'Prix promo' : 'Prix de vente' }}</span>
+        <strong [class.is-promo]="a.enPromotion && (a.remisePromoPct ?? 0) > 0">
+          @if (a.enPromotion && a.prixVentePromo != null) {
+            <span class="price-strike">{{ a.prixVente | number: '1.0-0' }} Ar</span>
+            {{ a.prixVentePromo | number: '1.0-0' }} Ar
+          } @else if (a.prixVente != null) {
             {{ a.prixVente | number: '1.0-0' }} Ar
           } @else {
             —

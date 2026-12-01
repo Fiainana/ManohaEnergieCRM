@@ -54,20 +54,28 @@
               <span class="art-row__main">
                 <span class="art-row__ref mono">{{ a.reference }}</span>
                 <span class="art-row__name">{{ a.designation || '—' }}</span>
-                <span class="art-row__meta">{{ a.codeFamille || 'Sans famille' }}</span>
+                <span class="art-row__meta">
+                  {{ a.codeFamille || 'Sans famille' }}
+                  @if (a.enPromotion && (a.remisePromoPct ?? 0) > 0) {
+                    <span class="badge badge--promo">−{{ a.remisePromoPct }} %</span>
+                  }
+                </span>
               </span>
               <span class="metric">
                 {{ a.uniteVenteLibelle || '—' }}
                 <small>unité</small>
               </span>
               <span class="art-row__side">
-                <span class="metric">
-                  @if (a.prixVente != null) {
+                <span class="metric" [class.is-promo]="a.enPromotion && (a.remisePromoPct ?? 0) > 0">
+                  @if (a.enPromotion && a.prixVentePromo != null) {
+                    <span class="price-strike">{{ a.prixVente | number: '1.0-0' }} Ar</span>
+                    {{ a.prixVentePromo | number: '1.0-0' }} Ar
+                  } @else if (a.prixVente != null) {
                     {{ a.prixVente | number: '1.0-0' }} Ar
                   } @else {
                     —
                   }
-                  <small>prix vente</small>
+                  <small>{{ a.enPromotion ? 'prix promo' : 'prix vente' }}</small>
                 </span>
                 <span
                   class="metric metric--stock"

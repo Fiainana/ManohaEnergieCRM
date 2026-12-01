@@ -11,6 +11,11 @@ export interface Article {
   stockReserve?: number | null;
   stockCommande?: number | null;
   stockDisponible?: number | null;
+  /** Promo active (API) */
+  enPromotion?: boolean;
+  remisePromoPct?: number | null;
+  /** Prix catalogue après promo */
+  prixVentePromo?: number | null;
 }
 
 export interface ArticleStockDepot {
